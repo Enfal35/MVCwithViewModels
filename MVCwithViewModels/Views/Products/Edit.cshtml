@@ -1,0 +1,54 @@
+﻿@model MVCwithDB.ViewModels.ProductVM
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>ProductVM</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="UrunNo" />
+            <div class="form-group">
+                <label asp-for="UrunAd" class="control-label"></label>
+                <input asp-for="UrunAd" class="form-control" />
+                <span asp-validation-for="UrunAd" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TedarikciNo" class="control-label"></label>
+                <select asp-for="TedarikciNo" class="form-control" asp-items="ViewBag.SupplierId"></select>
+                <span asp-validation-for="TedarikciNo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="KategoriNo" class="control-label"></label>
+                <select asp-for="KategoriNo" class="form-control" asp-items="ViewBag.CategoryId"></select>
+                <span asp-validation-for="KategoriNo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Fiyat" class="control-label"></label>
+                <input asp-for="Fiyat" class="form-control" />
+                <span asp-validation-for="Fiyat" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StokAdet" class="control-label"></label>
+                <input asp-for="StokAdet" class="form-control" />
+                <span asp-validation-for="StokAdet" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
